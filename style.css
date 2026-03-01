@@ -2,8 +2,12 @@
 Experience - Contact - Mobile*/
 /* General */
 
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
-  /* Define your palette here (Using Option B as example) */
+  /* My color palette */
   --bg-color: #F4F1EA;
   --text-main: #2D2926;
   --text-muted: #5E5852;
@@ -114,24 +118,13 @@ h2.span {
     opacity: 0;
     max-height: 0;
     overflow: hidden;
-    transition: opacity 1s ease, max-height 1s ease;
+    transition: opacity 1.5s ease, max-height 1.5s ease;
 }
 
 .show {
     opacity: 1;
-    max-height: auto; /* Adjust this value based on the content height */
-    transition: opacity 1s ease, max-height 1s ease;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px); /* Positioned lower */
-  transition: all 1.2s ease-out; /* Smooth transition */
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0); /* Slides up to original position */
+    max-height: auto; 
+    transition: opacity 1.5s ease, max-height 1.5s ease;
 }
 
 /* Header */
@@ -365,6 +358,23 @@ section.projects-area .flex {
     color: var(--text-muted);
 }
 
+.tech-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.tech-stack span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--text-muted);
+}
 
 /* Certifications Area */
 
@@ -468,6 +478,7 @@ section.certifications-area .flex {
     display: flex;
     align-items: center;
     background-color: var(--text-main);
+    cursor: pointer;
 }
 
 .scrollbar .scrollbar-track {
@@ -562,12 +573,6 @@ section.skills-area {
     margin-top: 80px;
 }
 
-.skills-area .flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
 .skills-area .title {
     margin-top: 0;
     margin-bottom: 50px;
@@ -578,20 +583,100 @@ section.skills-area {
     margin-top: 30px;
 }
 
-.skills-area p {
-    margin-top: 10px;
-    margin-bottom: 80px;
-    max-width: 80%;
-    text-align: justify;
-    color: var(--accent);
+.skills-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 column layout */
+    grid-auto-rows: 220px;
+    gap: 20px;
+    margin-top: 50px;
 }
 
-.skills-area .grid-container {
-    margin-top: 0;
-    margin-bottom: 60px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 120px;
+.bento-item.large {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bento-details {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.detail-group h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.detail-group ul {
+    list-style: none;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.bento-item {
+    background: rgba(255, 255, 255, 0.3); /* Glassmorphism effect */
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 24px;
+    transition: all 0.4s ease;
+}
+
+.bento-item:hover {
+    border-color: var(--accent);
+    background: white;
+    transform: translateY(-5px);
+}
+
+.bento-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.bento-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 100% !important; /* Overriding your previous style */
+    margin-bottom: 0 !important;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  /* This cubic-bezier creates a "snappy but smooth" luxury feel */
+  transition: opacity 1.1s cubic-bezier(0.2, 1, 0.3, 1), 
+              transform 1.1s cubic-bezier(0.2, 1, 0.3, 1); 
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bento Sizing */
+.bento-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.bento-item.medium {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* Responsive: Turn into 1 column on mobile */
+@media screen and (max-width: 1030px) {
+    .skills-bento {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+    .bento-item.large, .bento-item.medium {
+        grid-column: span 1;
+    }
 }
 
 /* Experience area */
