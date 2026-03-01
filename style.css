@@ -113,18 +113,29 @@ h2.span {
     max-width: 1200px;
     width: 95%;
 }
-
+/*This hidden and show section is for the show more and show less buttons*/
 .hidden {
     opacity: 0;
     max-height: 0;
     overflow: hidden;
-    transition: opacity 1.5s ease, max-height 1.5s ease;
+    transition: opacity 1s ease, max-height 1s ease;
 }
 
 .show {
     opacity: 1;
     max-height: auto; 
-    transition: opacity 1.5s ease, max-height 1.5s ease;
+    transition: opacity 1s ease, max-height 1s ease;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Header */
@@ -640,8 +651,8 @@ section.skills-area {
 .bento-item p {
     font-size: 0.9rem;
     color: var(--text-muted);
-    max-width: 100% !important; /* Overriding your previous style */
-    margin-bottom: 0 !important;
+    max-width: 100%; 
+    margin-bottom: 0;
 }
 
 .reveal {
